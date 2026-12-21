@@ -74,11 +74,20 @@ python -m pytest tests -q
 | `duplicate_trip_id` | 主键重复（第二条起） |
 | `missing_fare_amount` | 金额为空 |
 | `negative_fare_amount` | 金额为负 |
+| `oversize_fare` | 金额超过配置上限（默认 200） |
 | `missing_passenger_count` | 乘客数为空 |
 | `invalid_passenger_count` | 乘客数低于配置下限 |
 | `missing_zone_name` | 区域名为空或纯空格 |
 | `invalid_payment_type` | 支付方式不在允许清单 |
 | `invalid_pickup_datetime` | 上车时间无法解析 |
+
+以上判定条件中的支付方式清单、乘客数下限、金额上限，全部来自 `config/pipeline_config.json`，改动参数不需要改代码：
+
+| 配置项 | 作用 |
+|--------|------|
+| `allowed_payment_types` | 允许的支付方式清单 |
+| `min_passenger_count` | 乘客数下限 |
+| `max_fare_amount` | 单笔金额上限 |
 
 ## 设计要点
 

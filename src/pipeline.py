@@ -70,6 +70,7 @@ def run(config_path: Path) -> None:
     rules = {
         "allowed_payment_types": cfg["allowed_payment_types"],
         "min_passenger_count": cfg["min_passenger_count"],
+        "max_fare_amount": cfg["max_fare_amount"],
     }
     valid_df, quar_df = validate.validate(cleaned, rules)
     log.info("校验: 合格 %d 行 / 隔离 %d 行", len(valid_df), len(quar_df))

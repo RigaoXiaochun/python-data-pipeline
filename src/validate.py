@@ -20,7 +20,7 @@ def _row_reasons(row: pd.Series, rules: dict, seen_ids: set) -> list:
         reasons.append("missing_fare_amount")
     elif float(fare) < 0:
         reasons.append("negative_fare_amount")
-    elif float(fare) > 200:
+    elif float(fare) > rules["max_fare_amount"]:
         reasons.append("oversize_fare")
 
     # 你写：如果 pd.isna(fare) → append "missing_fare_amount"

@@ -13,6 +13,7 @@ from src import clean, validate
 RULES = {
     "allowed_payment_types": ["card", "cash"],
     "min_passenger_count": 1,
+    "max_fare_amount": 200,
 }
 
 
@@ -85,3 +86,27 @@ def test_validate_split():
     assert "duplicate_trip_id" in reasons
     assert "missing_trip_id" in reasons
     assert "missing_zone_name" in reasons
+
+
+def test_oversize_fare_uses_config():
+    """金额上限来自配置：改配置就能改判定，不用动代码。"""
+    df = pd.DataFrame([
+        {"trip_id": "T9", "pickup_datetime": "2026-12-01 08:00:00",
+         "zone_name": "Midtown", "passenger_count": "2",
+         "fare_amount": "250.00", "payment_type": "card"},
+    ])
+    cleaned = clean.clean_dataframe(df)
+
+    # 默认上限 200：250 超限，被隔离
+    _, quar = validate.validate(cleaned, RULES)
+    assert list(quar["validation_reasons"]) == ["oversize_fare"]
+
+    # 上限收紧到 100：同一条依然超限
+    rules_tight = {**RULES, "max_fare_amount": 100}
+    _, quar2 = validate.validate(cleaned, rules_tight)
+    assert list(quar2["validation_reasons"]) == ["oversize_fare"]
+
+    # 上限放宽到 300：同一条变成合格，证明判定跟着配置走
+    rules_loose = {**RULES, "max_fare_amount": 300}
+    valid3, quar3 = validate.validate(cleaned, rules_loose)
+    assert len(valid3) == 1 and len(quar3) == 0
