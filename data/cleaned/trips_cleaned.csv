@@ -1,0 +1,8 @@
+trip_id,pickup_datetime,zone_name,passenger_count,fare_amount,payment_type
+T001,2026-12-01 08:15:00,Midtown,2,18.5,card
+T002,2026-12-01 09:03:00,Brooklyn,3,12.0,cash
+T003,2026-12-01 10:40:00,Queens,1,9.75,card
+T004,2026-12-01 11:20:00,Manhattan,2,22.1,cash
+T011,2026-12-01 19:15:00,Queens,3,27.6,card
+T012,2026-12-01 20:00:00,Manhattan,1,8.9,cash
+T013,2026-12-01 22:10:00,Brooklyn,2,19.3,card

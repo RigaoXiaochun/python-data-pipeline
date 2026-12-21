@@ -1,0 +1,9 @@
+{
+  "raw_path": "data/raw/trips_raw.csv",
+  "cleaned_path": "data/cleaned/trips_cleaned.csv",
+  "quarantine_path": "data/quarantine/trips_quarantine.csv",
+  "duckdb_path": "data/warehouse.duckdb",
+  "table_name": "stg_taxi_trips",
+  "allowed_payment_types": ["card", "cash"],
+  "min_passenger_count": 1
+}

@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 数据库文件（二进制，每次跑会重建）
+data/warehouse.duckdb
+
+# 运行日志
+reports/*.log
+
+# 临时备份
+*.bak.csv
